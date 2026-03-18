@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUBG: Battlegrounds | Разработчик Богдан Бекренев</title>
+    <!-- Подключаем Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1e24;
+            color: #f0f0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Анимированный фон (параллакс-дымка) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 120, 0, 0.08) 0%, transparent 30%),
+                        radial-gradient(circle at 80% 70%, rgba(255, 200, 50, 0.05) 0%, transparent 40%),
+                        repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 2px, transparent 2px, transparent 8px);
+            z-index: -2;
+            animation: smokeShift 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes smokeShift {
+            0% { background-position: 0% 0%, 0% 0%, 0% 0%; }
+            100% { background-position: 10% 5%, -5% 10%, 10% 10%; }
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка с анимацией появления */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 2px solid rgba(255, 140, 0, 0.5);
+            margin-bottom: 50px;
+            animation: slideFromTop 1s ease-out;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffb347, #ff7e05);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 120, 0, 0.5);
+        }
+
+        .logo span {
+            font-size: 1rem;
+            display: block;
+            color: #aaa;
+            letter-spacing: 1px;
+        }
+
+        .developer-name {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 12px 25px;
+            border-radius: 40px;
+            border: 1px solid #ff8c00;
+            font-size: 1.4rem;
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(255, 140, 0, 0.6);
+            backdrop-filter: blur(5px);
+            animation: pulseGlow 2.5s infinite, slideFromTop 1.2s ease-out;
+            transform-origin: center;
+        }
+
+        .developer-name i {
+            color: #ff8c00;
+            margin-right: 10px;
+        }
+
+        @keyframes slideFromTop {
+            0% { opacity: 0; transform: translateY(-50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 20px rgba(255, 140, 0, 0.6); }
+            50% { box-shadow: 0 0 40px rgba(255, 140, 0, 1), 0 0 10px rgba(255, 200, 0, 0.8); }
+            100% { box-shadow: 0 0 20px rgba(255, 140, 0, 0.6); }
+        }
+
+        /* Hero секция */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 70px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .hero-content {
+            flex: 1 1 400px;
+            animation: fadeInLeft 1.2s;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff, #ffc285);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 30px;
+            border-left: 4px solid #ff8c00;
+            padding-left: 20px;
+        }
+
+        .hero-image {
+            flex: 1 1 400px;
+            text-align: center;
+            animation: float 4s infinite ease-in-out, fadeInRight 1.2s;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.7));
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.8), 0 0 30px rgba(255, 140, 0, 0.3);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Кнопка с анимацией */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff8c00, #ff5500);
+            color: #fff;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 85, 0, 0.6);
+            animation: btnPulse 2s infinite;
+        }
+
+        .btn:hover {
+            transform: scale(1.07);
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.9);
+            background: linear-gradient(45deg, #ff9f2e, #ff6a1a);
+        }
+
+        @keyframes btnPulse {
+            0% { box-shadow: 0 5px 20px rgba(255, 85, 0, 0.6); }
+            50% { box-shadow: 0 5px 30px rgba(255, 170, 0, 0.9); }
+            100% { box-shadow: 0 5px 20px rgba(255, 85, 0, 0.6); }
+        }
+
+        /* Карточки особенностей */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 80px 0;
+        }
+
+        .feature-card {
+            background: rgba(30, 30, 40, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #444;
+            transition: all 0.4s;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: cardAppear 0.8s forwards;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.2s; }
+        .feature-card:nth-child(2) { animation-delay: 0.4s; }
+        .feature-card:nth-child(3) { animation-delay: 0.6s; }
+        .feature-card:nth-child(4) { animation-delay: 0.8s; }
+
+        .feature-card:hover {
+            transform: scale(1.05) translateY(-10px);
+            border-color: #ff8c00;
+            box-shadow: 0 20px 30px rgba(255, 140, 0, 0.4);
+        }
+
+        @keyframes cardAppear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: #ff8c00;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px #ff8c00);
+            animation: iconSpin 10s infinite linear;
+        }
+
+        @keyframes iconSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .feature-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #aaa;
+        }
+
+        /* Галерея / Оружия */
+        .weapons-section {
+            margin: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            animation: titleGlow 3s infinite;
+        }
+
+        .section-title span {
+            color: #ff8c00;
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 10px rgba(255,140,0,0.3); }
+            50% { text-shadow: 0 0 30px rgba(255,140,0,0.8); }
+            100% { text-shadow: 0 0 10px rgba(255,140,0,0.3); }
+        }
+
+        .weapons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .weapon-item {
+            background: #2a2e35;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            cursor: default;
+            animation: weaponPop 0.6s backwards;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+        }
+
+        .weapon-item:nth-child(1) { animation-delay: 0.1s; }
+        .weapon-item:nth-child(2) { animation-delay: 0.2s; }
+        .weapon-item:nth-child(3) { animation-delay: 0.3s; }
+        .weapon-item:nth-child(4) { animation-delay: 0.4s; }
+        .weapon-item:nth-child(5) { animation-delay: 0.5s; }
+        .weapon-item:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes weaponPop {
+            0% { opacity: 0; transform: scale(0.7); }
+            80% { transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .weapon-item:hover {
+            border-bottom-color: #ff8c00;
+            transform: translateY(-10px) rotate(1deg);
+            background: #3a3f48;
+        }
+
+        .weapon-item i {
+            font-size: 3rem;
+            color: #ffb347;
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+
+        .weapon-item:hover i {
+            transform: rotate(15deg) scale(1.2);
+            color: #ff8c00;
+        }
+
+        .weapon-item h4 {
+            font-size: 1.4rem;
+        }
+
+        /* Карта/Видео секция */
+        .map-section {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: rgba(20, 20, 28, 0.8);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 80px 0;
+            border: 1px solid #ff8c0033;
+            animation: borderGlow 4s infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { border-color: #ff8c0033; box-shadow: 0 0 20px #ff8c0011; }
+            50% { border-color: #ff8c00aa; box-shadow: 0 0 40px #ff8c0055; }
+            100% { border-color: #ff8c0033; box-shadow: 0 0 20px #ff8c0011; }
+        }
+
+        .map-info {
+            flex: 1;
+        }
+
+        .map-info h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .map-info ul {
+            list-style: none;
+        }
+
+        .map-info li {
+            margin: 15px 0;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .map-info li i {
+            color: #ff8c00;
+            font-size: 1.5rem;
+            width: 30px;
+        }
+
+        .map-preview {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px black;
+            transition: transform 0.5s;
+        }
+
+        .map-preview:hover {
+            transform: scale(1.03);
+        }
+
+        .map-preview img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+            filter: brightness(0.9) contrast(1.1);
+            transition: filter 0.5s;
+        }
+
+        .map-preview:hover img {
+            filter: brightness(1) contrast(1.2);
+        }
+
+        .map-preview::after {
+            content: "▶ ERANGEL";
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: #ff8c00;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            border: 1px solid #ff8c00;
+            animation: tagSlide 3s infinite;
+        }
+
+        @keyframes tagSlide {
+            0% { right: 20px; opacity: 0.8; }
+            50% { right: 30px; opacity: 1; background: #ff8c00; color: black; }
+            100% { right: 20px; opacity: 0.8; }
+        }
+
+        /* Футер с именем разработчика */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid #ff8c0040;
+            font-size: 1.2rem;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(3px);
+            animation: footerAppear 2s;
+        }
+
+        @keyframes footerAppear {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        footer i {
+            color: #ff8c00;
+            margin: 0 5px;
+        }
+
+        .signature {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffb347, #ff7e05);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            margin-left: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            .hero-content h2 {
+                font-size: 2.5rem;
+            }
+            .map-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header>
+            <div class="logo">
+                <h1>PUBG: BATTLEGROUNDS</h1>
+                <span><i class="fas fa-skull"></i> Winner Winner Chicken Dinner! <i class="fas fa-skull"></i></span>
+            </div>
+            <div class="developer-name">
+                <i class="fas fa-code"></i> Богдан Бекренев
+            </div>
+        </header>
+
+        <!-- Герой секция -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Добро пожаловать на поле боя</h2>
+                <p>100 игроков. Один остров. Абсолютная свобода. Тактика, стрельба, выживание — только один поднимет кубок.</p>
+                <a href="#" class="btn"><i class="fas fa-gamepad"></i> Играть сейчас</a>
+            </div>
+            <div class="hero-image">
+                <!-- Вставка изображения (можно заменить на свою ссылку) -->
+                <img src="https://images.unsplash.com/photo-1604866830893-c13cafa515fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="PUBG Squad" onerror="this.src='https://via.placeholder.com/600x400?text=PUBG+Battlegrounds';">
+            </div>
+        </section>
+
+        <!-- Особенности игры (карточки) -->
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-map"></i>
+                <h3>Огромные карты</h3>
+                <p>Эрангель, Мирамар, Санок и другие локации с уникальным ландшафтом.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-gun"></i>
+                <h3>Реалистичное оружие</h3>
+                <p>Более 50 видов оружия с аутентичной баллистикой и кастомизацией.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-users"></i>
+                <h3>Командная игра</h3>
+                <p>Сражайтесь в соло, дуо или отрядах — тактика решает всё.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-truck"></i>
+                <h3>Техника</h3>
+                <p>Транспорт для быстрого перемещения и тактических манёвров.</p>
+            </div>
+        </section>
+
+        <!-- Популярное оружие -->
+        <section class="weapons-section">
+            <h2 class="section-title"><span>⚡</span> Арсенал <span>⚡</span></h2>
+            <div class="weapons-grid">
+                <div class="weapon-item">
+                    <i class="fas fa-crosshairs"></i>
+                    <h4>M416</h4>
+                    <p>Штурмовая винтовка</p>
+                </div>
+                <div class="weapon-item">
+                    <i class="fas fa-bullseye"></i>
+                    <h4>AWM</h4>
+                    <p>Снайперская винтовка</p>
+                </div>
+                <div class="weapon-item">
+                    <i class="fas fa-gun"></i>
+                    <h4>AKM</h4>
+                    <p>Мощная штурмовая</p>
+                </div>
+                <div class="weapon-item">
+                    <i class="fas fa-bomb"></i>
+                    <h4>Beryl M762</h4>
+                    <p>Штурмовая</p>
+                </div>
+                <div class="weapon-item">
+                    <i class="fas fa-shield-halved"></i>
+                    <h4>Panzerfaust</h4>
+                    <p>Ракетница</p>
+                </div>
+                <div class="weapon-item">
+                    <i class="fas fa-knife"></i>
+                    <h4>Machete</h4>
+                    <p>Холодное оружие</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Карта / Регион секция -->
+        <section class="map-section">
+            <div class="map-info">
+                <h3><i class="fas fa-map-marked-alt" style="color: #ff8c00;"></i> Классическая карта: Эрангель</h3>
+                <p>Именно здесь началась история PUBG. Леса, горы, военные базы и городские кварталы.</p>
+                <ul>
+                    <li><i class="fas fa-location-dot"></i> Военная база — эпичные замесы</li>
+                    <li><i class="fas fa-tree"></i> Лесной массив — идеальное укрытие</li>
+                    <li><i class="fas fa-mountain"></i> Гора Сталбер — снайперский рай</li>
+                    <li><i class="fas fa-building"></i> Школа — место для хот-дропа</li>
+                </ul>
+            </div>
+            <div class="map-preview">
+                <!-- Фото карты -->
+                <img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="PUBG Map Erangel" onerror="this.src='https://via.placeholder.com/600x400?text=Erangel+Map';">
+            </div>
+        </section>
+
+        <!-- Подвал с именем разработчика и ссылками -->
+        <footer>
+            <p><i class="fas fa-crown"></i> 2024 PUBG Fan Page | Created with <i class="fas fa-heart" style="color: #ff5e5e;"></i> by <span class="signature">Богдан Бекренев</span> <i class="fas fa-crown"></i></p>
+            <p style="margin-top: 15px; font-size: 1rem; opacity: 0.7;">
+                <i class="fab fa-discord"></i> discord.gg/pubgfan | 
+                <i class="fab fa-twitter"></i> @bogdan_dev
+            </p>
+        </footer>
+    </div>
+
+    <!-- Дополнительный декоративный элемент (падающие пули) - чисто для атмосферы -->
+    <div style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:-1; opacity:0.1;">
+        <i class="fas fa-bullet" style="position:absolute; top:10%; left:5%; animation: fall 12s infinite;"></i>
+        <i class="fas fa-bullet" style="position:absolute; top:15%; left:85%; animation: fall 18s infinite;"></i>
+        <i class="fas fa-bullet" style="position:absolute; top:70%; left:20%; animation: fall 20s infinite;"></i>
+        <style>
+            .fa-bullet::before { content: "•"; color: #ff8c00; font-size: 2rem; }
+            @keyframes fall {
+                0% { transform: translateY(-10vh) rotate(0deg); opacity: 0;}
+                10% { opacity: 0.3; }
+                100% { transform: translateY(110vh) rotate(360deg); opacity: 0;}
+            }
+        </style>
+    </div>
+</body>
+</html>
